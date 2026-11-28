@@ -158,7 +158,8 @@ footer{margin-top:clamp(56px,7vw,96px);padding-block:24px calc(24px + env(safe-a
 .credits dd{margin:0}
 .film-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 
-.extra-videos{padding-block:clamp(36px,5vw,64px);border-top:1px solid var(--line)}
+.extra-videos{padding-block:clamp(36px,5vw,64px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.laurels:not([hidden]) + .extra-videos{border-top:0}
 .extra-video + .extra-video{margin-top:clamp(36px,5vw,64px)}
 .extra-video .film-h2 + .small{display:block;margin-top:8px;color:var(--dim)}
 .extra-video .screen{margin-top:20px}
@@ -306,8 +307,8 @@ footer{margin-top:clamp(56px,7vw,96px);padding-block:24px calc(24px + env(safe-a
           <div class="film-links" id="filmLinks"></div>
         </div>
       </div>
-      <section class="extra-videos" id="extraVideos" hidden></section>
       <div class="laurels" id="filmLaurels"></div>
+      <section class="extra-videos" id="extraVideos" hidden></section>
       <section class="gallery-sec" id="secStills" aria-labelledby="hStills">
         <div class="gallery-head"><h2 class="film-h2" id="hStills">Stills</h2><span class="small" id="nStills"></span></div>
         <div class="gallery" id="galStills"></div>
