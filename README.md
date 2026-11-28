@@ -11,6 +11,8 @@ All content lives in the config block at the top of the `<script>` in `index.htm
 - `SITE`: contact email (where contact-form messages are delivered, also shown on the Contact page) and the YouTube channel link.
 - `FILMS`: one entry per film, with title, type, logline, synopsis, credits, festival laurels, cover image, and three photo lists: `stills` (frames from the film), `bts` (behind the scenes) and `extras`. Move a line between the lists to move a photo; an empty list hides its section.
 - `video`: paste a public YouTube link to make a film playable on its page. Any YouTube link format works.
+- `extraVideos`: more YouTube videos shown under a film's details, each with a title and optional subtitle (Little Manly uses this for the Cape Town Philharmonic performance of the score).
+- `laurels`: festival laurels. `img` can be a Squarespace path or a file in `images/`.
 - `TRIM`: cuts black bars baked into an image (the Morpho stills are 4:3 frames inside a 16:9 file) and fills the frame with the rest of the picture, wherever that image appears.
 
 ## Contact form
