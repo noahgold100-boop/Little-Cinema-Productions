@@ -80,13 +80,13 @@ section{scroll-margin-top:76px}
 /* film cards */
 .films{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.2vw,32px)}
 .card{text-align:left;display:block;width:100%;align-self:start}
-.card-frame{position:relative;aspect-ratio:2/3;max-height:calc(100svh - 130px);width:100%;overflow:hidden;background:var(--surface);border-radius:4px;isolation:isolate}
+.card-frame{position:relative;aspect-ratio:2/3;max-height:calc(100svh - 220px);width:100%;overflow:hidden;background:var(--surface);border-radius:4px;isolation:isolate}
 .card-frame img{width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1));transition:transform 1.1s var(--ease)}
 .card:hover .card-frame img,.card:focus-visible .card-frame img{transform:scale(calc(var(--z,1) * 1.04))}
-.card-frame::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(180deg,rgba(20,18,16,0),rgba(20,18,16,.6));pointer-events:none}
-.card-cap{position:absolute;left:0;right:0;bottom:0;z-index:1;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding:clamp(16px,2vw,24px);color:var(--paper)}
-.card-cap h3{font:400 clamp(22px,2vw,28px)/1.1 var(--display);letter-spacing:-.015em;margin:0}
-.card-cap span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+/* caption sits under the picture: title, then the distributor (or type) in grey */
+.card-cap{padding-top:clamp(14px,1.6vw,22px)}
+.card-cap h3{font:400 clamp(22px,2vw,28px)/1.1 var(--display);letter-spacing:-.015em;margin:0;color:var(--ink)}
+.card-cap span{display:block;margin-top:6px;font-size:15px;color:var(--dim)}
 
 
 /* about */
@@ -374,6 +374,7 @@ const FILMS = [
     slug: "little-manly",
     title: "Little Manly",
     type: "Short",
+    distributor: "Juno Films",                   // shown under the title on the home page (instead of the type)
     kind: "Short film",
     video: "https://www.youtube.com/watch?v=q4gVeKhBG_c",
     /* more videos shown under the film's details: title, optional subtitle, YouTube link */
@@ -417,6 +418,7 @@ const FILMS = [
     slug: "morpho",
     title: "Morpho",
     type: "Short",
+    distributor: "Juno Films",                   // shown under the title on the home page (instead of the type)
     kind: "Short film",
     video: "",                                   // private for now; paste a YouTube link here when it goes public
     note: "Not yet available online",
@@ -557,8 +559,8 @@ $("#filmGrid").innerHTML = FILMS.map(f => `
   <button class="card" type="button" data-slug="${f.slug}" aria-label="${esc(f.title)}, ${esc(f.type)}">
     <div class="card-frame">
       <img style="object-position:${esc(f.posterPos || "50% 50%")}"${trimAttr(f.poster, f.posterPos)} src="${img(f.poster,1500)}" srcset="${srcset(f.poster)}" sizes="(max-width:900px) 72vw, 33vw" alt="" loading="lazy">
-      <div class="card-cap"><h3>${esc(f.title)}</h3><span>— ${esc(f.type)}</span></div>
     </div>
+    <div class="card-cap"><h3>${esc(f.title)}</h3><span>${esc(f.distributor || f.type)}</span></div>
   </button>`).join("");
 document.querySelectorAll(".card").forEach(c => c.addEventListener("click", () => goFilm(c.dataset.slug)));
 watchTrims($("#filmGrid"));
